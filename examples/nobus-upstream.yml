@@ -1,0 +1,31 @@
+# Example: route /v2 to a backend API and /auth to a separate auth service.
+# Run `janus config file apply multi-upstream.yml` then
+# `janus config apply --gateway edge` to deploy.
+version: 1
+
+gateways:
+  - slug: edge
+    name: Edge
+    listen: ':8080'
+    upstreams:
+      - slug: backend
+        name: Backend API
+        health_path: /health
+        targets:
+          - 10.0.0.1:8000        # replace with your backend IP
+      - slug: auth
+        name: Auth Service
+        health_path: /health
+        targets:
+          - 10.0.0.2:8000        # replace with your auth service IP
+    routes:
+      - slug: auth-route
+        name: Auth
+        path: /auth*
+        upstream: auth
+        priority: 200
+      - slug: backend-route
+        name: Backend v2
+        path: /v2*
+        upstream: backend
+        priority: 100

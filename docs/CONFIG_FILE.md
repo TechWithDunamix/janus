@@ -26,6 +26,9 @@ See [examples/janus.yml](../examples/janus.yml) for a complete sample. YAML
 uses indentation for nesting and `-` for list items. Strings such as `:8080`
 should be quoted because `:` has meaning in YAML.
 
+For a multi-upstream setup — routing different path prefixes to separate backend
+services — see [examples/nobus-upstream.yml](../examples/nobus-upstream.yml).
+
 ## File structure
 
 ```yaml
